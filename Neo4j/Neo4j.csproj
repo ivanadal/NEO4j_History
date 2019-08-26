@@ -72,6 +72,8 @@
   <ItemGroup>
     <Compile Include="Importer\GidsPreparation.cs" />
     <Compile Include="Importer\IImporter.cs" />
+    <Compile Include="Importer\ImporterWithoutProxy.cs" />
+    <Compile Include="Importer\ImportFromSQLDB.cs" />
     <Compile Include="Model\Enumerations.cs" />
     <Compile Include="Importer\Importer.cs" />
     <Compile Include="Simulator\ISimulate.cs" />
