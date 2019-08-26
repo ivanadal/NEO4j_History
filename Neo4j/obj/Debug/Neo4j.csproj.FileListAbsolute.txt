@@ -47,3 +47,6 @@ C:\Users\ivana\Desktop\neo4j_history\Neo4j\bin\Debug\Neo4j.exe.config
 C:\Users\ivana\Desktop\neo4j_history\Neo4j\obj\Debug\Neo4j.exe
 C:\Users\ivana\Desktop\neo4j_history\Neo4j\obj\Debug\Neo4j.pdb
 C:\Users\ivana\Desktop\neo4j_history\Neo4j\obj\Debug\Neo4j.csprojResolveAssemblyReference.cache
+C:\Users\ivana\Desktop\neo4j_history\NEO4j_History\Neo4j\bin\Debug\Neo4j.exe.config
+C:\Users\ivana\Desktop\neo4j_history\NEO4j_History\Neo4j\obj\Debug\Neo4j.exe
+C:\Users\ivana\Desktop\neo4j_history\NEO4j_History\Neo4j\obj\Debug\Neo4j.pdb
