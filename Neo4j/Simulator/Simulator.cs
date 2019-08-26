@@ -38,7 +38,32 @@ namespace Neo4j
                                         ExecuteWithoutResults();
         }
 
+        /// <summary>
+        /// (node1)-[:r]->(node2)
+        /// </summary>
+        /// <param name="node1"></param>
+        /// <param name="node2"></param>
+        /// <param name="creationTime"></param>
+        public virtual void AddNewRelationship(Node node1, Node node2, Relationship rel)
+        {
+            graphClient.Cypher.Match($"(node1:{node1.type} {{mRID:'{node1.mRID}', created:localdatetime('{node1.created}')}})"
+                                        + $", (node2:{node2.type} {{mRID:'{node2.mRID}', created:localdatetime('{node2.created}')}})").
+                                        Create($"(node1)-[:{rel.name}{{name:'{rel.name}', created:localdatetime('{ConvertDateTimeToString(rel.created)}')}}]->(node2)").
+                                        ExecuteWithoutResults();
+        }
 
+        public virtual void RemoveRelationship(Node node1, Node node2, string deletionTime, Relationship rel)
+        {
+            var temp = $"(node1:{node1.type} {{mRID:'{node1.mRID}', created:localdatetime('{node1.created}')}})"
+                + $"-[r:{rel.name} {{rel.created:'{ConvertDateTimeToString(rel.created)}'}}]-(node2:{node2.type}"
+            + $"{{mRID:'{node2.mRID}', created:localdatetime('{node2.created}')}})";
+            graphClient.Cypher.Match($"(node1:{node1.type} {{mRID:'{node1.mRID}', created:localdatetime('{node1.created}')}})"
+                                           + $"-[r:{rel.name} {{created:localdatetime('{ConvertDateTimeToString(rel.created)}')}}]-(node2:{node2.type}"
+                                           + $"{{mRID:'{node2.mRID}', created:localdatetime('{node2.created}')}})").
+                                           Set($"r.expired=localdatetime('{deletionTime}')").
+                                           ExecuteWithoutResults();
+
+        }
         public string ConvertDateTimeToString(DateTime dateTime)
         {
             return $"{dateTime.Year}-{dateTime.Month}-{dateTime.Day}T{dateTime.Hour}:{dateTime.Minute}:{dateTime.Second}";
