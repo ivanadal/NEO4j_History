@@ -74,6 +74,7 @@
     <Compile Include="Importer\IImporter.cs" />
     <Compile Include="Importer\ImporterWithoutProxy.cs" />
     <Compile Include="Importer\ImportFromSQLDB.cs" />
+    <Compile Include="Importer\ImportFromSQLDBScenario2.cs" />
     <Compile Include="Model\Enumerations.cs" />
     <Compile Include="Importer\Importer.cs" />
     <Compile Include="Simulator\ISimulate.cs" />
@@ -85,6 +86,8 @@
     <Compile Include="Model\Relationship.cs" />
     <Compile Include="Simulator\Simulator.cs" />
     <Compile Include="Simulator\SimulatorFactory.cs" />
+    <Compile Include="Simulator\SimulatorWithoutProxy.cs" />
+    <Compile Include="Simulator\SimulatorWithProxy.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
